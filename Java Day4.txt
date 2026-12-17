@@ -1,0 +1,367 @@
+1.	Catgaory function method I return type and argument type method
+
+import java.util.*;
+2.	class Sample
+3.	{
+4.	static int reverse(int n)
+5.	{
+6.	int rev=0;
+7.	while(n!=0)
+8.	{
+9.	rev=rev*10+(n%10);
+10.	n=n/10;
+11.	}
+12.	return rev;
+13.	}
+14.	static void check_adam(int n)
+15.	{
+16.	int sq=n*n;
+17.	int r=reverse(n);
+18.	int sqr=r*r;
+19.	int r1=reverse(sqr);
+20.	if(r1==sq)
+21.	System.out.println("Adam number");
+22.	else
+23.	System.out.println("not Adam");
+24.	}
+25.	static void prime()
+26.	{
+27.	Scanner sc=new Scanner(System.in);
+28.	int p=sc.nextInt();
+29.	int c=0;
+30.	for(int i=2;i<=Math.sqrt(p);i++)
+31.	{
+32.	if(p%i==0)
+33.	{
+34.	c++;
+35.	break;
+36.	}
+37.	}
+38.	if(c==0)
+39.	System.out.println("Prime");
+40.	else
+41.	System.out.println("Not Prime");
+42.	}
+43.	static String check_happy()
+44.	{
+45.	Scanner sc=new Scanner(System.in);
+46.	int h=sc.nextInt();
+47.	while(h>9)
+48.	{
+49.	int sum=0;
+50.	while(h>0)
+51.	{
+52.	sum=sum+(h%10)*(h%10);
+53.	h=h/10;
+54.	}
+55.	h=sum;
+56.	}
+57.	if(h==1 || h==7)
+58.	return "Happy number";
+59.	else
+60.	return "Not Happy";
+61.	}
+62.	
+63.	public static void main(String arg[])
+64.	{
+65.	Scanner sc=new Scanner(System.in);
+66.	    int ch=0;
+67.	    do{
+68.	System.out.println("1.Adam's Number");
+69.	System.out.println("2.Reverse Number");
+70.	System.out.println("3.Prime number");
+71.	System.out.println("4.Happy number");
+72.	        System.out.println("5.Exit");
+73.	ch=sc.nextInt();
+74.	switch(ch)
+75.	{
+76.	case 1:
+77.	int num=sc.nextInt();
+78.	check_adam(num);
+79.	break;
+80.	case 2:
+81.	int rnum=sc.nextInt();
+82.	System.out.println(reverse(rnum));
+83.	break;
+84.	case 3:
+85.	prime();
+86.	break;
+87.	case 4:
+88.	System.out.println(check_happy());
+89.	break;
+90.	default:
+91.	System.out.println("Enter correct choice");
+92.	}
+93.	    }while(ch!=5);
+94.	}
+95.	}
+96.	
+
+output;
+97.	1.Adam's Number
+98.	2.Reverse Number
+99.	3.Prime number
+100.	4.Happy number
+101.	5.Exit
+102.	4
+103.	67
+104.	Not Happy
+105.	1.Adam's Number
+106.	2.Reverse Number
+107.	3.Prime number
+108.	4.Happy number
+109.	5.Exit
+110.	1
+111.	24
+112.	not Adam
+113.	1.Adam's Number
+114.	2.Reverse Number
+115.	3.Prime number
+116.	4.Happy number
+117.	5.Exit
+118.	3
+119.	5
+120.	Prime
+121.	1.Adam's Number
+122.	2.Reverse Number
+123.	3.Prime number
+124.	4.Happy number
+125.	5.Exit
+126.	4
+127.	6789
+128.	Happy number
+129.	1.Adam's Number
+130.	2.Reverse Number
+131.	3.Prime number
+132.	4.Happy number
+133.	5.Exit
+134.	2
+135.	456789
+136.	987654
+137.	1.Adam's Number
+138.	2.Reverse Number
+139.	3.Prime number
+140.	4.Happy number
+141.	5.Exit
+
+
+
+2.secert locker verification
+
+import java.util.*;
+public class locker{
+    static void locker(int n){
+        int t=n;
+        int sum=0;
+        int prod=1;
+        while(t>0){
+            int dig=t%10;
+            sum+=dig;
+            prod*=dig;
+            t=t/10;
+        }
+        System.out.print(sum+" "+prod);
+        if(sum==prod){
+            System.out.println("Accepted");
+        }
+        else{
+            System.out.println("Rejected");
+        }
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        locker(n);
+            
+        
+    }
+}
+
+
+
+output;
+
+1214
+8 8Accepted
+
+
+3. Factoral using recursion method
+
+
+import java.util.Scanner;
+
+class Main {
+
+    static int factorial(int n) {
+        if (n == 0 || n == 1) {
+            return 1;
+        }
+        return n * factorial(n - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int result = factorial(n);
+
+        System.out.println(result);
+    }
+}
+
+output;
+
+5
+120
+
+
+4.reverse number using recursion method
+
+import java.util.Scanner;
+public class ReverseNumber {
+    static int reverse(int num, int rev) {
+        if (num == 0) {
+        return rev;
+        }
+     int digit = num % 10;
+     rev = rev * 10 + digit;
+      return reverse(num / 10, rev);
+    }
+    public static void main(String[] args) {
+    Scanner sc=new Scanner(System.in);
+        int num=sc.nextInt();
+        int result = reverse(num, 0);
+        System.out.println("Original Number: " + num);
+         System.out.println("Reversed Number: " + result);
+    }
+}
+Output;
+321
+Original Number: 321
+Reversed Number: 123
+
+5.fibbonnic series using recursion function
+
+import java.util.Scanner;
+
+public class fibb {
+    static int fibb(int n) {
+        if (n == 0) {
+            return 0;
+        }
+        if (n == 1) {
+            return 1;
+        }
+        return fibb(n-1) + fibb(n-2);
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        for (int i = 0; i < num; i++) {
+            System.out.println(fibb(i));
+        }
+    }
+}
+Output;
+9 
+0 1 1 2 3 5 8 13 21
+
+6.amongstrong number using recursion
+
+import java.util.Scanner;
+
+public class Main {
+
+    static int count(int n) {
+        if (n == 0)
+            return 0;
+        return 1 + count(n / 10);
+    }
+
+    static int power(int n, int p) {
+        if (p == 0)
+            return 1;
+        return n * power(n,p - 1);
+    }
+
+    static int armstrong(int n, int digits) {
+        if (n == 0)
+            return 0;
+
+        int rem = n%10;
+
+        return power(rem, digits) +
+               armstrong(n / 10, digits);
+    }
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int digits = count(n);
+
+        if (n == armstrong(n, digits))
+            System.out.println("Armstrong Number");
+        else
+            System.out.println("Not Armstrong Number");
+    }
+}
+
+output;
+
+Enter a number: 3
+ Armstrong Number
+
+
+7. import java.util.Scanner;
+
+public class Main {
+
+    static int reverse(int n, int rev) {
+
+        if (n == 0)
+            return rev;
+
+        return reverse(n / 10, rev * 10 + n % 10);
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter a number: ");
+        int n = sc.nextInt();
+
+        int rev = reverse(n, 0);
+
+        if (n==rev)
+            System.out.println("Palindrome Number");
+        else
+            System.out.println("Not Palindrome Number");
+    }
+}
+
+
+8.
+
+ public class Main {
+
+    static long countArrangements(int n) {
+
+        if (n==0||n==1) {
+            return 1;
+        }
+
+        return n *countArrangements(n - 1);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(countArrangements(4));
+    }
+}
+
+
