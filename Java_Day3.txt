@@ -1,0 +1,86 @@
+1.looping spiral pattern
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+     int row = sc.nextInt();
+        for(int i=1;i<row;i++)
+            {
+                for(int j=1;j<=row;j++)
+                    {
+                        int top=i;
+                        int left=j;
+                        int bot=row-i+1;
+                        int right=row-j+1;
+                        int
+                            min=Math.min(Math.min(top,bot),Math.min(left,right));
+                      System.out.print(min);
+                    }
+                System.out.println();
+            }
+    }
+}
+output;
+7
+1111111
+1222221
+1233321
+1234321
+1233321
+1222221
+spiral another method
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] matrix = new int[n][n];
+        int top = 0;
+        int bottom = n - 1;
+        int left = 0;
+        int right = n - 1;
+        int num = 1;
+
+        while (top <= bottom && left <= right) {
+            for (int col = left; col <= right; col++) {
+                matrix[top][col] = num++;
+            }
+            top++;
+            for (int row = top; row <= bottom; row++) {
+                matrix[row][right] = num++;
+            }
+            right--;
+            if (top <= bottom) {
+                for (int col = right; col >= left; col--) {
+                    matrix[bottom][col] = num++;
+                }
+                bottom--;
+            }
+            if (left <= right) {
+                for (int row = bottom; row >= top; row--) {
+                    matrix[row][left] = num++;
+                }
+                left++;
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                System.out.print(matrix[i][j] + "\t");
+            }
+            System.out.println();
+        }
+    }
+}
+output;
+
+
+7
+1	2	3	4	5	6	7
+24	25	26	27	28	29	8
+23	40	41	42	43	30	9
+22	39	48	49	44	31	10
+21	38	47	46	45	32	11
+20	37	36	35	34	33	12
+19	18	17	16	15	14	13
