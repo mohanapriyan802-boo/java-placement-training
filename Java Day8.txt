@@ -1,0 +1,752 @@
+1.Rootern oranges  2D array concept
+
+import java.util.*;
+class Rotten
+{
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+int n=sc.nextInt();
+int m=sc.nextInt();
+int arr[][]=new int[n][m];
+int fresh=0,min=0;
+for(int i=0;i<n;i++){
+  for(int j=0;j<m;j++){
+      arr[i][j]=sc.nextInt();
+      if(arr[i][j]==1)
+	fresh++;
+  }
+}
+if(fresh==0)
+System.out.println(min);
+else
+{
+   boolean rotten=true;
+   while(rotten)
+   {
+	rotten=false;
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+	     if(arr[i][j]==2)
+	     {
+		if(i<row-1 && arr[i+1][j]==1)
+		{
+		  arr[i+1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(i>0 && arr[i-1][j]==1)
+		{
+		  arr[i-1][j]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j<m-1 && arr[i][j+1]==1)
+		{
+		  arr[i][j+1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+		if(j>0 && arr[i][j-1]==1)
+		{
+		  arr[i][j-1]=3;
+		  fresh--;
+		  rotten=true;
+		}
+	    }
+	}
+	}
+	for(int i=0;i<n;i++)
+	{
+	  for(int j=0;j<m;j++)
+	   {
+		if(arr[i][j]==3)
+			arr[i][j]=2;
+	   }
+	}
+	if(rotten)
+	   min++;
+    }
+    if(fresh==0)
+	System.out.println(min);
+    else
+	System.out.println("-1");
+  }
+}
+}
+
+
+output;
+
+3
+3
+1 2 0
+1 1 1
+0 1 1
+
+3
+
+-----------------------------------------------------------------------------------------------------------------------
+
+2.
+
+
+
+
+import java.util.*;
+class Main{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int d=sc.nextInt();
+        int a[]=new int[n];
+        int max=0,sum=0;
+        for(int i=0;i<n;i++){
+            a[i]=sc.nextInt();
+            if(a[i]>max){
+                max=a[i];
+            }
+            sum+=a[i];
+        }
+        int c=max;
+        while(c<=sum){
+            int days=1;
+            int w=0;
+            for(int i=0;i<n;i++){
+                if(w+a[i]<=c){
+                    w+=a[i];
+                }
+                else{
+                    days++;
+                    w=a[i];
+                }
+            }
+            if(days<=d){
+                break;
+            }
+            c++;
+        }
+        System.out.println(c);
+    }
+}
+
+
+
+output;
+10 5
+1 2 3 4 5 6 7 8 9 10
+15
+
+------------------------------------------------------------------------------------------
+
+
+3.
+The Robot's Warehouse Exploration
+
+Concepts: Spiral matrix traversal and boundary management.
+
+Problem Statement
+
+A logistics company develops an automated robot under the supervision of engineers Ethan and Vaishnavi. The robot is responsible for collecting packages from a rectangular warehouse containing several storage compartments.
+
+The robot begins its journey at the top-left compartment and initially moves towards the right. Whenever it reaches the warehouse boundary or a previously visited compartment, it turns 90 degrees clockwise and continues its journey.
+
+The robot must visit every compartment exactly once until all packages have been collected.
+
+Given the identification numbers of the packages stored in the warehouse, determine the order in which the robot collects them.
+
+Packages collected: 12 / 12
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+ResetPreviousNext
+
+Input Format
+
+The first line contains R and C.
+
+The next R lines contain C integers representing package identification numbers.
+
+Output Format
+
+Print the package identification numbers in the order in which the robot collects them.
+
+Sample Input 1:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output 1:
+
+1 2 3 6 9 8 7 4 5
+
+Sample Input 2:
+
+3 4
+1 2 3 4
+5 6 7 8
+9 10 11 12
+
+Sample Output 2:
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+Sample Input 3:
+
+2 2
+10 20
+30 40
+
+Sample Output 3:
+
+10 20 40 30
+
+Constraints
+
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+Every position must be visited exactly once.
+
+Do not use an additional visited matrix.
+
+Expected time complexity: O(R × C).
+
+Expected auxiliary space complexity: O(1), excluding output storage.
+
+
+
+program;
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+     Scanner sc=new Scanner(System.in);
+       int r=sc.nextInt(), c=sc.nextInt();
+      int[][] a=new int[r][c];
+        for(int i=0;i<r;i++)
+            for(int j=0;j<c;j++)
+            a[i][j]=sc.nextInt();
+        int top=0, bottom=r-1;
+        int left=0, right=c-1;
+        while(top<=bottom && left<=right) {
+            for(int i=left;i<=right;i++)
+              System.out.print(a[top][i]+" ");
+            top++;
+            for(int i=top;i<=bottom;i++)
+                System.out.print(a[i][right]+" ");
+            right--;
+            if(top<=bottom) {
+                for(int i=right;i>=left;i--)
+                    System.out.print(a[bottom][i]+" ");
+                bottom--;
+            }
+            if(left<=right) {
+                for(int i=bottom;i>=top;i--)
+                    System.out.print(a[i][left]+" ");
+                left++;
+            }  } }
+}
+
+
+output:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+1 2 3 6 9 8 7 4 5 
+
+--------------------------------------------------------------------------------------------------------------
+
+4.palindrome or not 
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner sc =new Scanner(System.in);
+        String s1 =sc.next();
+        String srev ="";
+        for(int i=0;i<s1.length();i++) {
+            srev=s1.charAt(i)+srev;
+        }
+
+        int flag=0;
+        for(int i=0;i<s1.length();i++) {
+            if(s1.charAt(i) !=srev.charAt(i)) {
+                flag=1;
+                break;
+            }
+        }
+
+        if (flag==0) {
+            System.out.println("palindrome");
+        }else{
+            System.out.println("not palindrome");
+        }
+    }
+}
+
+output;
+
+amma
+palindrome
+
+----------------------------------------------------------------------------------------------------------
+
+4. two pointer method using palindrome
+
+import java.util.*;
+class Main { 
+public static void main(String args[]) { 
+Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int l=0;
+        int r=s.length()-1;
+        int flag=0;
+        while(l<r){
+          if(s.charAt(l)!=s.charAt(r)){
+            flag=1;
+            break;
+          }
+          l++;
+          r--;
+        }
+        if(flag==0)
+        System.out.println("palindrom");
+        else
+        System.out.println("Not palindrom");
+    }
+}
+
+
+output;
+mama
+not palindrome
+
+----------------------------------------------------------------------------------------------------
+
+5.
+
+import java.util.*;
+
+class Main {
+    public static void main(String args[]) {
+        Scanner sc=new Scanner(System.in);
+        String s1=sc.nextLine();
+        int uc=0,lc=0,dc=0,sp=0;
+        for (int i=0;i<s1.length();i++) {
+            char ch=s1.charAt(i);
+            if (ch>='A'&&ch<='Z')
+                uc++;
+            else if(ch>='a'&&ch<='z')
+                lc++;
+            else if(ch>='0'&&ch<='9')
+                dc++;
+            else if(ch==' ')
+                sp++;
+        }
+        System.out.println("Uppercase letters: "+uc);
+        System.out.println("Lowercase letters: "+lc);
+        System.out.println("Digits: "+dc);
+        System.out.println("Spaces: "+sp);
+    }
+}
+
+output;
+
+-------------------------------------------------------------------------------------
+
+6.
+
+
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String str=sc.next();
+        int[] freq=new int[26];
+        int found=0;
+
+        for(int i=0;i<str.length();i++) {
+            freq[str.charAt(i)-'a']++;
+        }
+
+        for(int i=0;i<str.length();i++) {
+            if(freq[str.charAt(i)-'a']==1) {
+                System.out.println(str.charAt(i)+" "+i);
+                found=1;
+                break;
+            }
+        }
+
+        if(found==0) {
+            System.out.println(-1);
+        }
+    }
+}
+
+output:
+
+fafaaaaaaaaaaaaaaaaa
+-1
+
+----------------------------------------------------------------------------------------------------
+
+7.
+The Warehouse Weight Inspection
+
+Concepts: Array recursion and conditional statements.
+
+Problem Statement
+
+A logistics company stores packages of different weights inside a warehouse. Before loading the packages into a delivery vehicle, the company must identify the packages that exceed the vehicle's permitted individual package weight.
+
+The inspection system examines packages one at a time and moves to the next package after completing each inspection. The warehouse manager, Divya, wants to determine both the number of overweight packages and their combined weight.
+
+Write a Java program to perform the inspection using recursion.
+
+Input Format
+
+The first line contains an integer N representing the number of packages.
+
+The second line contains N space-separated integers representing package weights.
+
+The third line contains an integer W representing the permitted weight limit.
+
+Output Format
+
+The first line contains the number of overweight packages.
+
+The second line contains their combined weight.
+
+Sample Input 1
+
+5
+10 25 30 15 40
+20
+
+Sample Output 1
+
+3
+95
+
+Sample Input 2
+
+4
+5 10 15 20
+25
+
+Sample Output 2
+
+0
+0
+
+Sample Input 3
+
+6
+12 18 24 30 36 42
+24
+
+Sample Output 3
+
+3
+108
+
+Constraints
+
+1 ≤ N ≤ 1000
+
+1 ≤ Package weight ≤ 10000
+
+1 ≤ W ≤ 10000
+
+A package is overweight only when its weight is strictly greater than W.
+
+Loops are allowed for reading input but not for processing the array.
+
+
+--------------------------------------------------------------------------------------------
+
+8.
+
+The Emergency Rescue Mission
+
+Difficulty: Very Hard
+
+Problem Statement
+
+A disaster management team led by Captain William is attempting to deliver an emergency supply package to an isolated location. A specially designed launcher positioned on an elevated platform launches the package with a known initial velocity and at a specified angle above the horizontal ground.
+
+The navigation officer, Aishwarya, must predict the package's movement before initiating the launch. She needs to determine the maximum height reached by the package above ground level, the total duration for which it remains in the air, and the horizontal distance travelled before touching the ground.
+
+Given the initial velocity, launch angle, and platform height, calculate the required values. Assume that air resistance is negligible and gravitational acceleration is constant at 9.8 m/s².
+
+Initial velocity20 m/s
+
+Launch angle45°
+
+Platform height10 m
+
+Maximum height
+
+20.20 m
+
+Flight time
+
+3.47 s
+
+Range
+
+49.12 m
+
+Sample Input 1
+
+20 45 0
+
+Sample Output 1
+
+Maximum Height: 10.20
+
+Flight Time: 2.89
+
+Horizontal Distance: 40.82
+
+Sample Input 2
+
+20 30 10
+
+Sample Output 2
+
+Maximum Height: 15.10
+
+Flight Time: 2.78
+
+Horizontal Distance: 48.11
+
+Sample Input 3
+
+30 60 0
+
+Sample Output 3
+
+Maximum Height: 34.44
+
+Flight Time: 5.30
+
+Horizontal Distance: 79.53
+
+Constraints
+
+1 ≤ Velocity ≤ 1000
+
+1 ≤ Angle ≤ 89
+
+0 ≤ PlatformHeight ≤ 1000
+
+g = 9.8 m/s².
+
+-------------------------------------------------------------------------------------
+
+9.
+
+
+The Digital Storage Compression
+
+Concepts: StringBuilder, consecutive character counting and run-length encoding.
+
+Problem Statement
+
+A digital storage company develops a lightweight compression mechanism under the supervision of engineers Christopher and Vaishnavi.
+
+The company discovers that many stored messages contain long sequences of identical consecutive characters. Instead of storing every repeated character separately, the engineers decide to represent each uninterrupted sequence using its character followed by the number of times it occurs.
+
+Characters appearing only once in a sequence must also be followed by the number 1.
+
+Given the original message, generate its compressed representation.
+
+Input Format
+
+A single string S containing lowercase English letters.
+
+Output Format
+
+Print the compressed representation of the given string.
+
+Sample Input 1:
+
+aaabbcccc
+
+Sample Output 1:
+
+a3b2c4
+
+Sample Input 2:
+
+abcd
+
+Sample Output 2:
+
+a1b1c1d1
+
+Sample Input 3:
+
+aaaaaa
+
+Sample Output 3:
+
+a6
+
+Constraints
+
+1 ≤ S.length() ≤ 10⁵
+
+S contains lowercase English letters only.
+
+Only consecutive occurrences must be grouped.
+
+The original order must be preserved.
+
+Expected time complexity: O(N).
+
+
+
+----------------------------------------------------------------------------------------------
+
+10.
+
+
+import java.util.*;
+
+public class Main {
+
+    static int count = 0;
+    static int sum = 0;
+
+    static void inspect(int arr[], int index, int w) {
+        if (index == arr.length) {
+            return;
+        }
+
+        if (arr[index] > w) {
+            count++;
+            sum += arr[index];
+        }
+
+        inspect(arr, index + 1, w);
+    }
+
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int arr[] = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int w = sc.nextInt();
+
+        inspect(arr, 0, w);
+
+        System.out.println(count);
+        System.out.println(sum);
+    }
+}
+
+output;
+
+5
+10 25 30 15 40
+50
+0
+0
+
+---------------------------------------------------------------------------------------
+11.
+
+import java.util.*;
+
+public class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        double v = sc.nextDouble();
+        double angle = sc.nextDouble();
+        double h = sc.nextDouble();
+
+        double g = 9.8;
+
+        double rad = Math.toRadians(angle);
+
+        double vx = v * Math.cos(rad);
+        double vy = v * Math.sin(rad);
+
+        double maxHeight = h + (vy * vy) / (2 * g);
+
+        double flightTime = (vy + Math.sqrt(vy * vy + 2 * g * h)) / g;
+
+        double distance = vx * flightTime;
+
+        System.out.printf("Maximum Height: %.2f%n", maxHeight);
+        System.out.printf("Flight Time: %.2f%n", flightTime);
+        System.out.printf("Horizontal Distance: %.2f%n", distance);
+    }
+}
+
+output;
+
+
+30 10 20
+Maximum Height: 21.38
+Flight Time: 2.62
+Horizontal Distance: 77.42
+-------------------------------------------------------------------------------------------------
+12.
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String args[]) {
+        Scanner sc = new Scanner(System.in);
+
+        String s = sc.nextLine();
+
+        StringBuilder sb = new StringBuilder();
+
+        int count = 1;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            if (i < s.length() - 1 && s.charAt(i) == s.charAt(i + 1)) {
+                count++;
+            } else {
+                sb.append(s.charAt(i));
+                sb.append(count);
+                count = 1;
+            }
+        }
+
+        System.out.println(sb);
+    }
+}
+
+output;
+
+a b c d r th hh
+a1 1b1 1c1 1d1 1r1 1t1h1 1h2
+
+
+
+
+
+
+
