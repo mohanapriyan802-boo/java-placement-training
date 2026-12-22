@@ -1,0 +1,261 @@
+21DEC 2026
+REPEAT STRING BY COUNT
+-----------------------------------
+import java.util.Scanner;
+public class RepeatStringByCount {
+    public static void main(String[] args) {
+        Scanner scanner=new Scanner(System.in);
+        String input=scanner.nextLine();
+        StringBuilder currentSegment=new StringBuilder();
+        StringBuilder result = new StringBuilder();
+        int count = 0;
+        for (int i = 0; i < input.length(); i++) {
+            char ch = input.charAt(i);
+            if (Character.isDigit(ch)) {
+                count = count * 10 + (ch - '0');
+            } else {
+                if (count > 0) {
+                    appendRepeated(result, currentSegment.toString(), count);
+                    currentSegment.setLength(0);
+                    count = 0;
+                }
+                currentSegment.append(ch);
+            }
+        }
+        if (count > 0) {
+            appendRepeated(result, currentSegment.toString(), count);
+        } else if (currentSegment.length() > 0) {
+            result.append(currentSegment);
+        }
+        System.out.println("Output: " + result.toString());
+        scanner.close();
+    }
+    private static void appendRepeated(StringBuilder target, String segment, int count) {
+        for (int i = 0; i < count; i++) {
+            target.append(segment);
+        }
+    }
+}
+Output
+abc3as2
+Output: abcabcabcasas
+
+CODE BANGRAM		
+------------
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine().toLowerCase();
+        int count=0;
+        int freq[]=new int[26];
+        for (int i=0;i<a.length();i++) {
+            if (a.charAt(i) >= 'a'&&a.charAt(i)<='z')
+                freq[a.charAt(i) - 'a']++;
+        }
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] == 0) {
+                count++;
+            }
+        }
+        if (count > 0)
+            System.out.println("not pangram");
+        else
+            System.out.println("pangram");
+    }
+}
+OUTPUT
+mathan
+not pangram
+CODE CHECK THE STRING IS POSSIBLE OR NOT
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine().toLowerCase();
+        int[] freq=new int[26];
+        for (int i = 0; i < a.length(); i++) {
+            char ch = a.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                freq[ch - 'a']++;
+            }   }
+        int oddCount=0;
+        for (int i = 0; i < 26; i++) {
+            if (freq[i] % 2 != 0) {
+                oddCount++;
+            }   }
+        if (oddCount > 1) {
+            System.out.println("not possible");
+            return;
+        }
+        StringBuilder st = new StringBuilder();
+        StringBuilder mid = new StringBuilder();
+        for (int i = 0; i < 26; i++) {
+            char ch = (char) (i + 'a');
+            if (freq[i] % 2 != 0) {
+                mid.append(ch);
+            }
+            for (int j = 0; j < freq[i] / 2; j++) {
+                st.append(ch);
+            } }
+        String end = new StringBuilder(st).reverse().toString();
+        System.out.println("possible");
+        System.out.println(st.toString() + mid.toString() + end);
+    }
+}
+OUTPUT
+aabbcc
+possible
+abccba
+
+CODE ANAGRAM
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        String a=sc.nextLine().toLowerCase();
+        String b=sc.nextLine().toLowerCase();
+        int freqA[]=new int[26];
+        int freqB[]=new int[26];
+        for(int i = 0; i < a.length(); i++) {
+            if (a.charAt(i) >= 'a' && a.charAt(i) <= 'z') {
+                freqA[a.charAt(i) - 'a']++;
+            }  }
+        for(int i=0;i<b.length();i++) {
+            if (b.charAt(i) >='a'&&b.charAt(i)<='z') {
+                freqB[b.charAt(i)-'a']++;
+            }
+        }
+        int count=0;
+        for(int i=0;i<26;i++) {
+            if (freqA[i] != freqB[i]) {
+                count++;
+            } } 
+        if(count > 0) {
+            System.out.println("not anagram");
+        } else{
+            System.out.println("anagram");
+        }
+    }
+}
+Output
+mano
+mohan
+not anagram
+
+
+-----------------------------------------------------------------------------------
+JAVA PROGRAMS
+
+1. SMART PARKING REVENUE SYSTEM
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt(),a=0,b=0,c=0,total=0;
+for(int i=0;i<n;i++){
+int h=sc.nextInt();
+if(h<=2){a++;total+=30;}
+else if(h<=5){b++;total+=50;}
+else{c++;total+=100;}
+}
+System.out.println(a+" "+b+" "+c);
+System.out.println(total);
+}
+}
+
+2. REMOVE DUPLICATE CHARACTERS
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+String s=sc.next(),r="";
+int count=0;
+for(int i=0;i<s.length();i++){
+char ch=s.charAt(i);
+if(r.indexOf(ch)==-1)r+=ch;
+else count++;
+}
+System.out.println(r);
+System.out.println(count);
+}
+}
+
+3. MOUNTAIN SIGNAL TRANSMISSION
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+int a[]=new int[n];
+for(int i=0;i<n;i++)a[i]=sc.nextInt();
+int max=Integer.MIN_VALUE,count=0;
+String r="";
+for(int i=n-1;i>=0;i--){
+if(a[i]>max){
+r=a[i]+" "+r;
+max=a[i];
+count++;
+}
+}
+System.out.println(r.trim());
+System.out.println(count);
+}
+}
+
+4. SATELLITE MESSAGE DECODER
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+String s=sc.next(),r="",letters="";
+for(int i=0;i<s.length();i++){
+char ch=s.charAt(i);
+if(Character.isLetter(ch))letters+=ch;
+else{
+int num=0;
+while(i<s.length()&&Character.isDigit(s.charAt(i))){
+num=num*10+(s.charAt(i)-'0');
+i++;
+}
+for(int j=0;j<num;j++)r+=letters;
+letters="";
+i--;
+}
+}
+System.out.println(r);
+}
+}
+
+5. LONGEST ZERO SUM SUBARRAY
+
+import java.util.*;
+class Main{
+public static void main(String[] args){
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+HashMap<Long,Integer> map=new HashMap<>();
+long sum=0;
+int max=0,start=-1,end=-1;
+map.put(0L,-1);
+for(int i=0;i<n;i++){
+int x=sc.nextInt();
+sum+=x;
+if(map.containsKey(sum)){
+int len=i-map.get(sum);
+if(len>max){
+max=len;
+start=map.get(sum)+1;
+end=i;
+}
+}else map.put(sum,i);
+}
+System.out.println(max);
+System.out.println(start+" "+end);
+}
+}
