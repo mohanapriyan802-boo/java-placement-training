@@ -1,0 +1,131 @@
+1.wrapper class example
+
+
+
+class Main {
+    public static void main(String[] args) {
+        int a=5;
+        String s1="15";
+        Integer a2=new Integer(s1);
+        Integer a1=new Integer(a);
+        System.out.println(a2+" "+a1);
+    }
+}
+
+output;
+
+Main.java:7: warning: [removal] Integer(String) in Integer has been deprecated and marked for removal
+        Integer a2=new Integer(s1);
+                   ^
+Main.java:8: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+        Integer a1=new Integer(a);
+                   ^
+2 warnings
+15 5
+
+----------------------------------------------------------------------------------
+2.converting primitive no into no object;
+Examples
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+       
+      Integer a=10;
+        int a1=a.intValue();
+            System.out.println((a1));
+    }
+}
+
+output;
+
+10
+
+----------------------------------------------------------------------------------------
+
+3.converting object no into primitive no;
+Examples
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=100;
+        String s1=Integer.toString(a);
+        System.out.println(s1.getClass().getSimpleName());
+    }
+}
+
+output;
+
+String
+
+---------------------------------------------------------------------------------------------
+
+4.String object to primitive datatype
+
+Examples
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+    int n=arg.length;
+        for(int i=0;i<n;i++)
+            sum=sum+Integer.parseInt(arg[i]);
+        System.out.println(sum);
+    }
+}
+
+output;
+
+----------------------------------------------------------------------------------
+5.converting numeric string object to primitive object;
+Examples
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+  String s1="123";
+      Integer i=Integer.valueOf(s1);
+      System.out.println(i);
+    }
+}
+
+output;
+123
+----------------------------------------------------------------------------------
+
+6.user defined package 
+
+Examples
+
+package student;
+public class Student {
+    int r;
+    String n;
+    double a;
+    public Student(int roll, String name, double avg) {
+        r = roll;
+        n = name;
+        a = avg;
+    }
+    public void print() {
+        System.out.println("Student Rollno:"+r);
+        System.out.println("Student Name:"+n);
+        System.out.println("Student Average:"+a);
+    }
+    public static void main(String[] args){
+        Student s1 = new Student(60,"mohan",98.5);
+        s1.print();
+    }
+}
+output;
+
+Student Rollno:60
+Student Name:mohan
+Student Average:98.5
+-----------------------------------------------------------------------------
+7.
+
+
+
